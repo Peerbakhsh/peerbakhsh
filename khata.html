@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mera Khata</title>
+<style>
+:root{--bg:#eef2ff;--card:#fff;--tx:#0f172a;--mu:#64748b;--ok:#15803d;--due:#dc2626;--wn:#d97706;--bd:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141b34;--tx:#e8ecf8;--mu:#9aa6c4;--ok:#4ade80;--due:#f87171;--wn:#fbbf24;--bd:#243055}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 0 28px}
+.box{max-width:640px;margin:0 auto;padding:0 12px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed 55%,#db2777);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 22px;border-radius:0 0 26px 26px;box-shadow:0 10px 30px rgba(79,70,229,.35);text-align:center}
+.logo{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 8px;backdrop-filter:blur(4px)}
+.hero h1{margin:0;font-size:22px}.hero .tg{opacity:.92;font-size:13px;margin-top:2px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.chip{background:rgba(255,255,255,.2);color:#fff;text-decoration:none;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.marquee{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899);color:#fff;border-radius:14px;padding:9px 0;margin:12px 0;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(239,68,68,.3)}
+.track{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}.marquee:active .track{animation-play-state:paused}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.greet h2{margin:0 0 4px;font-size:18px}.mu{color:var(--mu);font-size:12.5px}
+.alert{border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13.5px;line-height:1.5}
+.a1{background:#fef3c7;color:#78350f}.a2{background:#fee2e2;color:#7f1d1d}.a3{background:#e0e7ff;color:#312e81}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;color:#fff;font-size:15px;font-weight:800;margin-top:10px;background:linear-gradient(135deg,#16a34a,#059669)}
+.btn.g{background:linear-gradient(135deg,#64748b,#475569)}.btn.v{background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.k{border-radius:16px;padding:12px 8px;color:#fff;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.k span{display:block;font-size:11.5px;opacity:.92}.k b{display:block;font-size:16px;margin-top:3px}
+.k1{background:linear-gradient(135deg,#0ea5e9,#2563eb)}.k2{background:linear-gradient(135deg,#22c55e,#15803d)}.k3{background:linear-gradient(135deg,#f97316,#dc2626)}
+.rb{background:#fdf4ff;color:#86198f;border-radius:12px;padding:8px 10px;font-size:13px;text-align:center}
+.tools input{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;font-size:15px;background:var(--card);color:var(--tx)}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fl button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.fl button.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+details{border:1px solid var(--bd);border-radius:16px;margin:8px 0;background:var(--card);overflow:hidden}
+details.grp{border:0;background:transparent;overflow:visible}
+details.grp>summary{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:14px;padding:12px 14px;font-weight:800}
+details.grp.g-un>summary{background:linear-gradient(135deg,#ef4444,#be123c)}details.grp.g-pa>summary{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+details.grp.g-ok>summary{background:linear-gradient(135deg,#22c55e,#0f766e)}details.grp.g-ri>summary{background:linear-gradient(135deg,#d946ef,#9333ea)}
+summary{padding:11px 12px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details.bill{border-left:6px solid #94a3b8}details.bill.st-unpaid{border-left-color:#ef4444}details.bill.st-partial{border-left-color:#f59e0b}details.bill.st-paid{border-left-color:#22c55e}
+.bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bh b{font-size:15px}.dt{color:var(--mu);font-size:12px}
+.pill{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:999px;font-weight:800}
+.st-unpaid .pill{background:#fee2e2;color:#991b1b}.st-partial .pill{background:#fef3c7;color:#92400e}.st-paid .pill{background:#dcfce7;color:#166534}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center}
+.tri div{background:rgba(100,116,139,.1);border-radius:10px;padding:6px 2px}.tri span{display:block;font-size:11px;color:var(--mu)}.tri b{font-size:13.5px}
+.ok{color:var(--ok)}.due{color:var(--due)}.in{padding:0 12px 12px}.row{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}
+.it{border-top:1px dashed var(--bd);padding:6px 0;font-size:13.5px}.jm{border-top:1px dashed var(--bd);padding:6px 0;font-size:13px;line-height:1.55}
+.err{color:var(--due);font-size:13px;min-height:18px;margin-top:8px}.empty{padding:10px;color:var(--mu);text-align:center;font-size:13px}
+input.pw{width:100%;padding:14px;font-size:24px;letter-spacing:10px;text-align:center;border:2px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx)}
+.foot{text-align:center;color:var(--mu);font-size:12px;margin:14px 0}
+.pulse{animation:pl 1.6s infinite}@keyframes pl{50%{transform:scale(1.03)}}
+@media print{.noprint,.marquee,.tools{display:none!important}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var FB={apiKey:"AIzaSyB87xImnmeLwGPyC0f8hD-3ZKrufiw3V_c",databaseURL:"https://personal-hisab-peer-default-rtdb.asia-southeast1.firebasedatabase.app"};
+var AH="@khata.portal",IDT="https://identitytoolkit.googleapis.com/v1/";
+var pid=(new URLSearchParams(location.search).get("p")||"").toLowerCase();
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function rs(v){return "Rs "+Math.round(Number(v)||0).toLocaleString("en-US");}
+function N(v){return Number(v)||0;}
+function daysSince(s){var t=Date.parse(String(s||"").slice(0,10));return isFinite(t)?Math.max(0,Math.floor((Date.now()-t)/86400000)):0;}
+function oldestDue(d){var m=0;(d.bills||[]).forEach(function(b){if(N(b.due)>0.5){var x=daysSince(b.date);if(x>m)m=x;}});return m;}
+function buildSpeech(d){
+  var sh=d.shop||{},days=oldestDue(d),over=N(d.udhar)>0&&days>=(N(sh.overdueDays)||30)&&N(d.udhar)>=N(sh.minDue);
+  var tpl=String(sh.voiceText||"").trim();
+  var txt=tpl?tpl.replace(/\{naam\}/g,d.name).replace(/\{baqaya\}/g,String(Math.round(N(d.udhar)))).replace(/\{din\}/g,String(days))
+    :("Assalam o Alaikum "+d.name+" sahab. "+(N(d.udhar)>0?"Aap ka kul baqaya "+Math.round(N(d.udhar))+" rupay hai. "+(over?"Sab se purana bill "+days+" din se baqi hai. Meherbani karke payment jama karwa dein. ":""):"Aap ka koi baqaya nahi hai. Shukriya. "));
+  if(d.note)txt+=" "+d.note;
+  return txt;
+}
+function billSearch(b){return [b.no,b.date,b.total,b.payable,b.paid,b.due].concat((b.items||[]).map(function(x){return x.name+" "+x.amount;})).concat((b.jama||[]).map(function(j){return j.date+" "+j.amount;})).join(" ").toLowerCase();}
+function billCard(b){
+  var st=b.status||(N(b.due)<=0.5?"paid":(N(b.paid)>0.5?"partial":"unpaid")),lab={paid:"✅ Poora ada",partial:"🟠 Kuch baqaya",unpaid:"🔴 Jama nahi hua"}[st];
+  var h='<details class="bill st-'+st+'" data-st="'+st+(N(b.riayat)>0?" riayat":"")+'" data-q="'+esc(billSearch(b))+'"><summary><div class="bh"><b>'+esc(b.no)+'</b><span class="dt">'+esc(b.date)+'</span><span class="pill">'+lab+'</span></div>'+
+   '<div class="tri"><div><span>Bill ka Total</span><b>'+rs(b.payable)+'</b></div><div><span>Jama</span><b class="ok">'+rs(b.paid)+'</b></div><div><span>Baqaya</span><b class="'+(N(b.due)>0.5?"due":"ok")+'">'+rs(b.due)+'</b></div></div></summary><div class="in">';
+  (b.items||[]).forEach(function(x){h+='<div class="it"><div class="row"><span>'+esc(x.name)+'<br><span class="mu">'+esc(x.qty)+'</span></span><b>'+rs(x.amount)+'</b></div></div>';});
+  h+='<div class="row" style="margin-top:6px"><span>Bill total</span><b>'+rs(b.total)+'</b></div>';
+  if(N(b.riayat)>0)h+='<div class="row"><span>🎁 Riayat / Discount</span><b>- '+rs(b.riayat)+'</b></div>';
+  if(N(b.extra)>0)h+='<div class="row"><span>Extra</span><b>- '+rs(b.extra)+'</b></div>';
+  h+='<div class="row"><span><b>Payable</b></span><b>'+rs(b.payable)+'</b></div>';
+  if((b.jama||[]).length){h+='<div style="font-weight:800;margin-top:8px">💰 Jama</div>';b.jama.forEach(function(j){h+='<div class="jm">'+esc(j.date)+' — <b class="ok">'+rs(j.amount)+'</b>'+(j.paidBy?' • Diya: '+esc(j.paidBy):'')+(j.receivedBy?' • Wasool: '+esc(j.receivedBy):'')+(j.note?' • '+esc(j.note):'')+(j.balance!=null?' <span class="mu">(baqaya '+rs(j.balance)+')</span>':'')+'</div>';});}
+  return h+'<div class="row" style="margin-top:6px"><b>Baqaya</b><b class="'+(N(b.due)>0.5?"due":"ok")+'">'+rs(b.due)+'</b></div></div></details>';
+}
+function grp(cls,title,sub,list,open){
+  return '<details class="grp '+cls+'" '+(open?"open":"")+' data-grp="1"><summary>'+title+' ('+list.length+')<div style="font-weight:500;font-size:12px;opacity:.9">'+sub+'</div></summary><div>'+(list.length?list.map(billCard).join(""):'<div class="empty">Koi bill nahi.</div>')+'</div></details>';
+}
+function renderHTML(d){
+  var sh=d.shop||{},bills=(d.bills||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));}),T=d.totals||{};
+  var un=bills.filter(function(b){return (b.status||"")==="unpaid"||(!b.status&&N(b.due)>0.5&&N(b.paid)<=0.5);}),
+      pa=bills.filter(function(b){return (b.status||"")==="partial"||(!b.status&&N(b.due)>0.5&&N(b.paid)>0.5);}),
+      ok=bills.filter(function(b){return (b.status||"")==="paid"||(!b.status&&N(b.due)<=0.5);});
+  var days=oldestDue(d),over=N(d.udhar)>0&&days>=(N(sh.overdueDays)||30)&&N(d.udhar)>=N(sh.minDue);
+  var h='<div class="hero"><div class="logo">🏪</div><h1>'+esc(sh.name||"Hamari Dukan")+'</h1><div class="tg">'+esc(sh.tagline||"Aap ka bharosa, hamari pehchaan")+'</div><div class="chips">'+
+    (sh.phone?'<a class="chip" href="tel:'+esc(sh.phone)+'">📞 '+esc(sh.phone)+'</a><a class="chip" href="https://wa.me/'+esc(String(sh.phone).replace(/[^\d]/g,""))+'">💬 WhatsApp</a>':'')+(sh.address?'<span class="chip">📍 '+esc(sh.address)+'</span>':'')+'</div></div>';
+  if((sh.offers||[]).length)h+='<div class="marquee"><div class="track">🎁 '+sh.offers.map(esc).join(" &nbsp;✦&nbsp; ")+' &nbsp;✦&nbsp; 🎁</div></div>';
+  h+='<div class="card greet"><h2>Assalam o Alaikum, '+esc(d.name)+' 👋</h2><div class="mu">Aakhri update: '+esc(d.updatedAt?new Date(d.updatedAt).toLocaleString("en-GB"):"")+'</div>';
+  if(d.note)h+='<div class="alert a3">💬 '+esc(d.note)+'</div>';
+  if(over)h+='<div class="alert a2">⏰ Aap ka sab se purana bill <b>'+days+' din</b> se baqi hai. Meherbani karke <b>'+rs(d.udhar)+'</b> jama karwa dein ya bill clear karein.</div>';
+  else if(N(d.udhar)>0)h+='<div class="alert a1">Aap ka kul baqaya <b>'+rs(d.udhar)+'</b> hai.</div>';
+  else h+='<div class="alert a3">✅ Aap ka koi baqaya nahi. Shukriya!</div>';
+  if(window.speechSynthesis)h+='<button class="btn v noprint'+(sh.voiceOn?" pulse":"")+'" id="speakBtn">🔊 Awaaz mein suniye</button>';
+  h+='</div><div class="three"><div class="k k1"><span>Kul Farokht</span><b>'+rs(T.sales!=null?T.sales:bills.reduce(function(t,b){return t+N(b.total);},0))+'</b></div><div class="k k2"><span>Kul Jama</span><b>'+rs(T.paid!=null?T.paid:bills.reduce(function(t,b){return t+N(b.paid);},0))+'</b></div><div class="k k3"><span>Baqaya</span><b>'+rs(d.udhar)+'</b></div></div>';
+  if(N(T.riayat)>0)h+='<div class="rb">🎁 Aap ko kul riayat / discount mili: <b>'+rs(T.riayat)+'</b></div>';
+  h+='<div class="card tools noprint"><input id="q" type="search" placeholder="🔎 Bill number, tareekh, item ya raqam se dhoondhein"><div class="fl" id="fl"><button data-f="all" class="on">Sab</button><button data-f="unpaid">🔴 Jama nahi</button><button data-f="partial">🟠 Kuch baqaya</button><button data-f="paid">✅ Poora ada</button><button data-f="riayat">🎁 Riayat</button></div></div><div id="lists">';
+  h+=grp("g-un","🔴 Jama nahi hua","In bills par abhi koi jama nahi hui",un,true);
+  h+=grp("g-pa","🟠 Kuch jama hua, baqaya baqi","In bills par kuch jama hui, baqaya abhi baqi hai",pa,true);
+  h+=grp("g-ok","✅ Poora ada (jama mukammal)","Ye bills poore ada ho chuke hain",ok,false);
+  var ri=bills.filter(function(b){return N(b.riayat)>0;});
+  h+=grp("g-ri","🎁 Riayat / Discount wale bills","Jin bills par riayat mili",ri,false);
+  var jm=(d.jama||[]).slice().reverse();
+  h+='<details class="grp" data-grp="1"><summary>💰 Jama / Raseed History ('+jm.length+')<div style="font-weight:500;font-size:12px;opacity:.9">Har jama ki tareekh, raqam aur kis bill par lagi</div></summary><div>';
+  jm.forEach(function(j,i){h+='<details data-jm="1" data-q="'+esc((j.date+" "+j.amount+" "+(j.bill||"")+" "+(j.paidBy||"")+" "+(j.receivedBy||"")).toLowerCase())+'"><summary><div class="bh"><b>'+esc(j.date)+'</b><span class="ok" style="font-weight:800">'+rs(j.amount)+'</span><span class="pill" style="background:#e0e7ff;color:#3730a3">Raseed #'+(jm.length-i)+'</span></div></summary><div class="in" style="font-size:13.5px;line-height:1.7">'+(j.bill?'Bill: <b>'+esc(j.bill)+'</b><br>':'')+(j.riayat?'🎁 Riayat / Discount<br>':'')+(j.paidBy?'Diya: <b>'+esc(j.paidBy)+'</b><br>':'')+(j.receivedBy?'Wasool kiya: <b>'+esc(j.receivedBy)+'</b><br>':'')+(j.note?'Tafseel: '+esc(j.note):'')+'</div></details>';});
+  if(!jm.length)h+='<div class="empty">Koi jama nahi.</div>';
+  h+='</div></details></div><div class="foot">Sirf dekhne ke liye • '+esc(sh.name||"")+'</div><div class="noprint"><button class="btn g" onclick="window.print()">🖨 Print / PDF</button><button class="btn g" onclick="load(true)">🔄 Dobara load</button></div>';
+  return h;
+}
+var CUR=null,FLT="all";
+function applyFilter(){
+  var q=(document.getElementById("q")||{value:""}).value.trim().toLowerCase();
+  [].forEach.call(document.querySelectorAll("details.bill,details[data-jm]"),function(el){
+    var st=el.getAttribute("data-st")||"",okQ=!q||(el.getAttribute("data-q")||"").indexOf(q)>=0,okF=FLT==="all"||(el.hasAttribute("data-jm")?FLT==="all"||FLT==="paid"&&false:(" "+st+" ").indexOf(" "+FLT+" ")>=0);
+    if(el.hasAttribute("data-jm"))okF=true;
+    el.style.display=(okQ&&okF)?"":"none";
+  });
+  if(q||FLT!=="all")[].forEach.call(document.querySelectorAll("details.grp"),function(g){g.open=true;});
+}
+function speak(){
+  try{
+    var ss=window.speechSynthesis;if(!ss||!CUR)return;ss.cancel();
+    var u=new SpeechSynthesisUtterance(buildSpeech(CUR));u.rate=0.92;u.lang="hi-IN";
+    var vs=ss.getVoices()||[],v=vs.filter(function(x){return /^ur/i.test(x.lang);})[0]||vs.filter(function(x){return /^hi/i.test(x.lang);})[0];
+    if(v){u.voice=v;u.lang=v.lang;}ss.speak(u);
+  }catch(e){}
+}
+function bind(autoSpeak){
+  var q=document.getElementById("q");if(q)q.addEventListener("input",applyFilter);
+  [].forEach.call(document.querySelectorAll("#fl button"),function(b){b.onclick=function(){FLT=b.getAttribute("data-f");[].forEach.call(document.querySelectorAll("#fl button"),function(x){x.className=x===b?"on":"";});applyFilter();};});
+  var sp=document.getElementById("speakBtn");if(sp)sp.onclick=speak;
+  if(autoSpeak&&CUR&&CUR.shop&&CUR.shop.voiceOn)setTimeout(speak,400);   /* login ke click ke baad browser awaaz ki ijazat deta hai */
+}
+function ua(){var u=navigator.userAgent||"";return ((/Android/.test(u)?"Android":/iPhone|iPad/.test(u)?"iPhone":/Windows/.test(u)?"Windows":/Mac/.test(u)?"Mac":"Other")+" "+(/Edg/.test(u)?"Edge":/Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":/Firefox/.test(u)?"Firefox":"")).trim();}
+function feed(kind,tok){try{fetch(FB.databaseURL+"/portalFeed.json"+(tok?"?auth="+encodeURIComponent(tok):""),{method:"POST",body:JSON.stringify({p:pid,k:kind,t:{".sv":"timestamp"},ua:ua(),sc:screen.width+"x"+screen.height})});}catch(e){}}
+async function jpost(url,body,form){
+  var r=await fetch(url,{method:"POST",headers:{"Content-Type":form?"application/x-www-form-urlencoded":"application/json"},body:form?body:JSON.stringify(body)});
+  var d=await r.json().catch(function(){return {};});
+  if(!r.ok){var e=new Error((d.error&&d.error.message)||("HTTP "+r.status));e.code=e.message;throw e;}return d;
+}
+var RK="kh_rt_"+pid,CK="kh_cache_"+pid,app=document.getElementById("app");
+function loginScreen(note){
+  app.innerHTML='<div class="hero" style="padding-bottom:30px"><div class="logo">🔐</div><h1>Mera Khata</h1><div class="tg">Apna 6 digit password likhein</div></div><div class="card" style="margin-top:-16px;text-align:center"><div class="mu" style="margin-bottom:10px">'+esc(note||"Ye password dukan wale ne aap ko diya hai")+'</div><input class="pw" id="pw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" placeholder="••••••"><div class="err" id="er"></div><button class="btn" id="go">Khata dekhein</button></div>';
+  var pw=document.getElementById("pw"),er=document.getElementById("er"),go=document.getElementById("go");
+  async function sub(){
+    er.textContent="";var v=pw.value.trim();if(!/^\d{6}$/.test(v)){er.textContent="6 digit password likhein.";return;}
+    go.disabled=true;go.textContent="Ruko...";
+    try{
+      var d=await jpost(IDT+"accounts:signInWithPassword?key="+encodeURIComponent(FB.apiKey),{email:pid+AH,password:v,returnSecureToken:true});
+      try{localStorage.setItem(RK,d.refreshToken);}catch(e){}
+      await show(d.idToken,true);
+    }catch(e){
+      var m=String(e.code||e.message);
+      if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD/.test(m)){er.textContent="Password ghalat hai.";feed("fail");}
+      else if(/TOO_MANY_ATTEMPTS/.test(m))er.textContent="Bohat koshishen ho gayin. Thori der baad try karein.";
+      else if(/EMAIL_NOT_FOUND/.test(m))er.textContent="Ye link band ho chuka hai. Dukan wale se naya link len.";
+      else er.textContent="Login nahi ho saka. Net check karein.";
+      go.disabled=false;go.textContent="Khata dekhein";
+    }
+  }
+  go.onclick=sub;pw.addEventListener("keydown",function(e){if(e.key==="Enter")sub();});pw.focus();
+}
+async function show(tok,fresh){
+  var r=await fetch(FB.databaseURL+"/portal/"+encodeURIComponent(pid)+".json?auth="+encodeURIComponent(tok));
+  if(!r.ok)throw new Error("DB "+r.status);
+  var d=await r.json();if(!d)throw new Error("EMPTY");
+  try{localStorage.setItem(CK,JSON.stringify(d));}catch(e){}
+  CUR=d;FLT="all";app.innerHTML=renderHTML(d);bind(fresh);feed("view",tok);
+}
+async function load(manual){
+  if(!/^[a-z0-9]{20}$/.test(pid)){app.innerHTML='<div class="card">Ye link sahi nahi hai.</div>';return;}
+  var rt=null;try{rt=localStorage.getItem(RK);}catch(e){}
+  if(!rt){loginScreen();return;}
+  try{
+    var d=await jpost("https://securetoken.googleapis.com/v1/token?key="+encodeURIComponent(FB.apiKey),"grant_type=refresh_token&refresh_token="+encodeURIComponent(rt),true);
+    await show(d.id_token,false);
+  }catch(e){
+    var m=String(e.code||e.message);
+    if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|CREDENTIAL_TOO_OLD/.test(m)){try{localStorage.removeItem(RK);}catch(x){}loginScreen("Password badal gaya hai ya link band hai. Naya password likhein.");return;}
+    var c=null;try{c=JSON.parse(localStorage.getItem(CK)||"null");}catch(x){}
+    if(c){CUR=c;app.innerHTML='<div class="box"><div class="alert a1">Net nahi hai: pichli baar ka hisaab dikh raha hai.</div></div>'+renderHTML(c);bind(false);}
+    else app.innerHTML='<div class="card">Net nahi hai ya data nahi mila. Thori der baad try karein.<button class="btn" onclick="load(true)">Dobara</button></div>';
+  }
+}
+load();
+</script>
+</body>
+</html>
